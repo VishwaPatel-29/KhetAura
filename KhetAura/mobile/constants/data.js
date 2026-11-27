@@ -1,0 +1,48 @@
+const PRODUCTS = [
+  {
+    id: "1",
+    name: "Fresh Tomatoes",
+    category: "Vegetables",
+    price: 30,
+    unit: "kg",
+    farmer: "Green Valley Farm",
+    location: "Ahmedabad",
+    quantity: 200,
+    emoji: "🍅",
+  },
+  {
+    id: "2",
+    name: "Organic Potatoes",
+    category: "Vegetables",
+    price: 25,
+    unit: "kg",
+    farmer: "Sunrise Agriculture",
+    location: "Kalol",
+    quantity: 500,
+    emoji: "🥔",
+  },
+  {
+    id: "3",
+    name: "Fresh Wheat",
+    category: "Grains",
+    price: 28,
+    unit: "kg",
+    farmer: "Shree Farm",
+    location: "Gandhinagar",
+    quantity: 1000,
+    emoji: "🌾",
+  },
+  {
+    id: "4",
+    name: "Green Capsicum",
+    category: "Vegetables",
+    price: 40,
+    unit: "kg",
+    farmer: "Nature Farms",
+    location: "Kalol",
+    quantity: 150,
+    emoji: "🫑",
+  },
+];
+
+export default PRODUCTS;
