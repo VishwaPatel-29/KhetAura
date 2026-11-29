@@ -54,7 +54,12 @@ export default function RoleSelection() {
         {/* FARMER CARD */}
         <Pressable
           style={styles.card}
-          onPress={() => router.push("/register?role=farmer")}
+          onPress={() =>
+            router.push({
+              pathname: "/register",
+              params: { role: "farmer" },
+            })
+          }
         >
           <ImageBackground
             source={{
@@ -105,7 +110,12 @@ export default function RoleSelection() {
         {/* BUYER CARD */}
         <Pressable
           style={styles.card}
-          onPress={() => router.push("/register?role=buyer")}
+          onPress={() =>
+            router.push({
+              pathname: "/register",
+              params: { role: "buyer" },
+            })
+          }
         >
           <ImageBackground
             source={{

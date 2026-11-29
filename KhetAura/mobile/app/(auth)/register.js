@@ -10,7 +10,9 @@ import {
   KeyboardAvoidingView,
   Platform,
   Alert,
+  ActivityIndicator,
 } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router, useLocalSearchParams } from "expo-router";
 import {
   User,
@@ -28,12 +30,13 @@ import {
 
 import AppLogo from "../../components/common/AppLogo";
 import BackButton from "../../components/common/BackButton";
+import { useAuth } from "../../context/AuthContext";
 
 export default function RegisterScreen() {
   const { role } = useLocalSearchParams();
+  const roleParam = Array.isArray(role) ? role[0] : role;
 
-  const selectedRole =
-    role === "farmer" ? "farmer" : "buyer";
+  const selectedRole = roleParam === "farmer" ? "farmer" : "buyer";
 
   const isFarmer = selectedRole === "farmer";
 
@@ -50,8 +53,11 @@ export default function RegisterScreen() {
     useState(false);
 
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleRegister = () => {
+  const { register } = useAuth();
+
+  const handleRegister = async () => {
     if (
       !name.trim() ||
       !email.trim() ||
@@ -90,11 +96,30 @@ export default function RegisterScreen() {
     }
 
     setError("");
+    setLoading(true);
 
-    Alert.alert(
-      "Registration preview",
-      "Your registration form is valid. Real account creation will be enabled after backend integration."
-    );
+    const userData = {
+      name,
+      email,
+      phone,
+      location,
+      password,
+      role: selectedRole,
+      farm_name: isFarmer ? farmName : undefined,
+    };
+
+    const result = await register(userData);
+    setLoading(false);
+
+    if (result.success) {
+      if (selectedRole === "buyer") {
+        router.replace("/(buyer)/home");
+      } else {
+        router.replace("/(farmer)/dashboard");
+      }
+    } else {
+      setError(result.error || "Registration failed. Please try again.");
+    }
   };
 
   const renderInput = (
@@ -280,11 +305,18 @@ export default function RegisterScreen() {
               pressed && styles.buttonPressed,
             ]}
             onPress={handleRegister}
+            disabled={loading}
           >
-            <Text style={styles.registerButtonText}>
-              Create Account
-            </Text>
-            <ArrowRight size={19} color="#FFFFFF" />
+            {loading ? (
+              <ActivityIndicator color="#FFFFFF" />
+            ) : (
+              <>
+                <Text style={styles.registerButtonText}>
+                  Create Account
+                </Text>
+                <ArrowRight size={19} color="#FFFFFF" />
+              </>
+            )}
           </Pressable>
 
           <View style={styles.loginRow}>

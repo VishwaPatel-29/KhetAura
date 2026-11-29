@@ -19,7 +19,6 @@ import {
 } from "lucide-react-native";
 
 import { router } from "expo-router";
-import AppLogo from "../components/common/AppLogo";
 
 export default function WelcomeScreen() {
   const { width } = useWindowDimensions();
@@ -48,8 +47,6 @@ export default function WelcomeScreen() {
           {/* NAVIGATION */}
           <View style={styles.navbar}>
             <View style={styles.brand}>
-              <AppLogo size="large" />
-
               <View>
                 <Text style={styles.brandName}>KhetAura</Text>
                 <Text style={styles.brandTag}>
@@ -170,8 +167,6 @@ export default function WelcomeScreen() {
     </ScrollView>
   );
 }
-
-// the file to push 
 
 const styles = StyleSheet.create({
   screen: {

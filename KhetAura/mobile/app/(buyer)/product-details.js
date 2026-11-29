@@ -29,12 +29,18 @@ import {
 
 import AppLogo from "../../components/common/AppLogo";
 import BackButton from "../../components/common/BackButton";
+import { useCart } from "../../context/CartContext";
+import Toast from "../../components/common/Toast";
 
 export default function ProductDetailsScreen() {
   const params = useLocalSearchParams();
+  const { addToCart } = useCart();
 
   const [quantity, setQuantity] = useState(1);
   const [favorite, setFavorite] = useState(false);
+  const [toastVisible, setToastVisible] = useState(false);
+  const [toastMessage, setToastMessage] = useState("");
+  const [toastType, setToastType] = useState("success");
 
   let product = null;
 
@@ -75,23 +81,33 @@ export default function ProductDetailsScreen() {
     }
   };
 
-  const addToCart = () => {
-    Alert.alert(
-      "Added to cart",
-      `${quantity} kg of ${product.name} added to your cart.`
-    );
+  const handleAddToCart = () => {
+    addToCart({
+      ...product,
+      quantity,
+    });
+    setToastMessage(`${quantity} ${product.unit || 'item'} of ${product.name} added to cart`);
+    setToastType("success");
+    setToastVisible(true);
   };
 
   const buyNow = () => {
-    Alert.alert(
-      "Continue to checkout",
-      `Your order total is ₹${totalPrice}. Checkout will be connected next.`
-    );
+    addToCart({
+      ...product,
+      quantity,
+    });
+    router.push("/(buyer)/checkout");
   };
   
 
   return (
     <View style={styles.screen}>
+      <Toast
+        visible={toastVisible}
+        message={toastMessage}
+        type={toastType}
+        onHide={() => setToastVisible(false)}
+      />
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}
@@ -335,7 +351,7 @@ export default function ProductDetailsScreen() {
       <View style={styles.bottomActions}>
         <Pressable
           style={styles.addToCartButton}
-          onPress={addToCart}
+          onPress={handleAddToCart}
         >
           <ShoppingCart size={19} color="#245B38" />
           <Text style={styles.addToCartText}>Add to Cart</Text>

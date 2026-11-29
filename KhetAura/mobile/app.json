@@ -1,3 +1,4 @@
+
 {
   "expo": {
     "name": "KhetAura",
@@ -11,19 +12,49 @@
       "supportsTablet": true
     },
     "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
-    },
+  "package": "com.vishwa.khetaura",
+  "usesCleartextTraffic": true,
+  "adaptiveIcon": {
+    "backgroundColor": "#FFFAF0",
+    "foregroundImage": "./assets/android-icon-foreground.png",
+    "backgroundImage": "./assets/android-icon-background.png",
+    "monochromeImage": "./assets/android-icon-monochrome.png"
+  }
+},
     "web": {
       "favicon": "./assets/favicon.png",
       "bundler": "metro"
     },
     "plugins": [
-      "expo-router"
-    ]
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/khetaura-logo.png",
+          "imageWidth": 280,
+          "resizeMode": "contain",
+          "backgroundColor": "#103B2C",
+          "dark": {
+            "image": "./assets/khetaura-logo.png",
+            "backgroundColor": "#103B2C"
+          },
+          "android": {
+            "imageWidth": 280,
+            "resizeMode": "contain",
+            "backgroundColor": "#103B2C"
+          }
+        }
+      ]
+    ],
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "27a45a10-d20a-4f1a-8f21-89ecb251b7de"
+      }
+    }
   }
 }

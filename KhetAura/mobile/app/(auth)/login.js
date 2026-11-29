@@ -10,7 +10,9 @@ import {
   KeyboardAvoidingView,
   Platform,
   Alert,
+  ActivityIndicator,
 } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
 import {
   Mail,
@@ -23,14 +25,18 @@ import {
 
 import AppLogo from "../../components/common/AppLogo";
 import BackButton from "../../components/common/BackButton";
+import { useAuth } from "../../context/AuthContext";
 
 export default function LoginScreen() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  const handleLogin = () => {
+  const { login } = useAuth();
+
+  const handleLogin = async () => {
     if (!email.trim() || !password.trim()) {
       setError("Please enter your email and password.");
       return;
@@ -42,11 +48,23 @@ export default function LoginScreen() {
     }
 
     setError("");
+    setLoading(true);
 
-    Alert.alert(
-      "Login preview",
-      "The login screen is ready, but backend authentication has not been connected yet."
-    );
+    const result = await login(email, password);
+    setLoading(false);
+
+    if (result.success) {
+      const userRole = JSON.parse(await AsyncStorage.getItem('khetaura_user'))?.role;
+      if (userRole === 'buyer') {
+        router.replace('/(buyer)/home');
+      } else if (userRole === 'farmer') {
+        router.replace('/(farmer)/dashboard');
+      } else if (userRole === 'admin') {
+        router.replace('/(admin)/dashboard');
+      }
+    } else {
+      setError(result.error || "Login failed. Please try again.");
+    }
   };
 
   return (
@@ -143,9 +161,16 @@ export default function LoginScreen() {
               pressed && styles.buttonPressed,
             ]}
             onPress={handleLogin}
+            disabled={loading}
           >
-            <Text style={styles.loginButtonText}>Sign In</Text>
-            <ArrowRight size={19} color="#FFFFFF" />
+            {loading ? (
+              <ActivityIndicator color="#FFFFFF" />
+            ) : (
+              <>
+                <Text style={styles.loginButtonText}>Sign In</Text>
+                <ArrowRight size={19} color="#FFFFFF" />
+              </>
+            )}
           </Pressable>
 
           <View style={styles.dividerContainer}>

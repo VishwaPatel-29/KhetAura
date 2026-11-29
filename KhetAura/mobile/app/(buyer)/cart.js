@@ -25,6 +25,7 @@ import { router } from "expo-router";
 import AppLogo from "../../components/common/AppLogo";
 import BackButton from "../../components/common/BackButton";
 import { useCart } from "../../context/CartContext";
+import { useAuth } from "../../context/AuthContext";
 
 export default function CartScreen() {
   const {
@@ -42,10 +43,18 @@ export default function CartScreen() {
   };
 
   const handleCheckout = () => {
-    Alert.alert(
-      "Coming Soon",
-      "Your KhetAura checkout experience will be available soon!"
-    );
+    if (!isAuthenticated) {
+      Alert.alert(
+        "Login Required",
+        "Please login to proceed with checkout",
+        [
+          { text: "Cancel", style: "cancel" },
+          { text: "Login", onPress: () => router.push("/login") },
+        ]
+      );
+      return;
+    }
+    router.push("/(buyer)/checkout");
   };
 
   return (
