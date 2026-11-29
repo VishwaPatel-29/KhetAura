@@ -1,10 +1,6 @@
 
 # 🌾 KhetAura – Farmer to Buyer Marketplace
 
-<p align="center">
-  <img src="KhetAura/assets/khetaura-logo.png" alt="KhetAura Logo" width="150"/>
-</p>
-
 <h3 align="center">Empowering Farmers. Connecting Markets. Growing Together. 🌱</h3>
 
 <p align="center">
@@ -216,7 +212,7 @@ DATABASE_URL=your_postgresql_connection_string
 Computer Engineering Student | Full Stack Developer | React Native Developer
 
 - 🐙 GitHub: [VishwaPatel-29](https://github.com/VishwaPatel-29)
-- 💼 LinkedIn: [Connect with Me](https://www.linkedin.com/in/vishwa-patel-full-stack-developer-8664473a1/)
+- 💼 LinkedIn: [Connect with Me](https://www.linkedin.com/in/vishwa-patel-8664473a0/)
 - 🌐 Portfolio: [Visit My Portfolio](https://vishwapatel-portfolio.vercel.app/)
 
 ---
